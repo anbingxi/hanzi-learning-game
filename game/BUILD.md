@@ -21,9 +21,12 @@ Creator 偏好设置 → 外部程序：填 JDK / Android SDK / NDK 路径。
 ## 一键出包（推荐）
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File tools\build-apk.ps1 device      # 真机包 arm64-v8a → game\build\android-device\...
-powershell -ExecutionPolicy Bypass -File tools\build-apk.ps1 emulator -Install  # 模拟器包 x86_64，并装入 LDPlayer
+powershell -ExecutionPolicy Bypass -File tools\build-apk.ps1 device      # 真机包 → output\hanzi-planet-device.apk
+powershell -ExecutionPolicy Bypass -File tools\build-apk.ps1 emulator -Install  # 模拟器包 → output\...，并装入 LDPlayer
+powershell -ExecutionPolicy Bypass -File tools\fetch-ipa.ps1             # 拉取最新 CI ipa → output\hanzi-planet-unsigned.ipa
 ```
+
+所有安装包统一汇集在 `output\`。
 
 配置分支：`game\buildConfig_device.json`（arm64-v8a）/ `game\buildConfig_emulator.json`（x86_64），输出目录 `build\android-device` 与 `build\android-emulator` 互不覆盖；`native\engine\android` 两者共享（补丁只打一次）。
 
