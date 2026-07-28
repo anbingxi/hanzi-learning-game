@@ -29,7 +29,9 @@ jobs:
 
       - name: Locate Creator binary
         run: |
-          CC_BIN=$(find ~/CocosCreator -maxdepth 3 -name "CocosCreator" -path "*/MacOS/*" | head -1)
+          CC_BIN=$(find ~/CocosCreator -maxdepth 6 -type f -name "CocosCreator" -path "*/MacOS/*" | head -1)
+          if [ -z "$CC_BIN" ]; then echo "CocosCreator binary not found:"; find ~/CocosCreator -maxdepth 3 | head -20; exit 1; fi
+          echo "found: $CC_BIN"
           echo "CC_BIN=$CC_BIN" >> "$GITHUB_ENV"
           xattr -dr com.apple.quarantine ~/CocosCreator || true
 
