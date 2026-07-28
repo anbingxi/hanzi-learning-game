@@ -18,9 +18,12 @@ Cocos Creator 3.8 + TypeScript，支持 Android（APK）与 iOS（自签侧载�
 - Android：`tools\build-apk.ps1 device|emulator`，详见 [game/BUILD.md](game/BUILD.md)
 - iOS：GitHub Actions 云构建未签名 ipa + Sideloadly 侧载，详见 [game/IOS-BUILD.md](game/IOS-BUILD.md)
 
-## 使用声明
+## 许可
 
-**本项目仅供个人学习与家庭教育使用，禁止商业用途。** 不得将本项目及其构建产物用于售卖、上架应用商店、广告变现或其他任何商业行为。
+本仓库代码以 [MIT](LICENSE) 许可发布。项目为个人学习项目。
+
+所包含/引用的第三方数据、模型与工具遵循其各自的原始许可（见下表，均为 MIT / Apache-2.0 等宽松许可）；
+再分发时请保留对应的版权与许可声明。美术图片为 AI 生成。
 
 ## 素材与数据来源
 

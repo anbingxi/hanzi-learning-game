@@ -33,8 +33,10 @@ workflow 在 `.github/workflows/ios-build.yml`（macos runner：装 Creator → 
    ```
 2. 仓库页 → Actions → 「iOS unsigned IPA」→ Run workflow（push 后也会自动跑），约 20-30 分钟
 3. 跑完在该 run 的 Artifacts 下载 `hanzi-planet-unsigned-ipa`
-4. Windows 装 [Sideloadly](https://sideloadly.io/)：iPhone 数据线连电脑 → 拖入 ipa → 填你的 Apple ID → Start
-   （Apple ID 建议开应用专用密码：appleid.apple.com → 登录与安全 → App 专用密码）
+4. Windows 侧载（二选一）：
+   - **爱思助手**：工具箱 → IPA 签名 → 导入 ipa + 你的 Apple ID 签名 → 安装到已连接的 iPhone
+   - **Sideloadly**（sideloadly.io）：拖入 ipa → 填 Apple ID → Start
+   （Apple ID 建议用 App 专用密码：appleid.apple.com → 登录与安全 → App 专用密码）
 5. 手机上信任证书：设置 → 通用 → VPN与设备管理 → 信任；免费签名 7 天过期，重跑 Sideloadly 即续
 
 ## 语音说明
