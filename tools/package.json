@@ -1,0 +1,20 @@
+{
+  "name": "tools",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "pinyin-pro": "^3.28.2"
+  },
+  "devDependencies": {
+    "@electron/asar": "^4.2.1",
+    "tsx": "^4.23.1"
+  }
+}

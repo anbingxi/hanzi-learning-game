@@ -1,0 +1,22 @@
+# Cocos 生成物（CI 会重新生成）
+game/build/
+game/temp/
+game/library/
+game/profiles/
+game/local/
+game/tsconfig.cocos.json
+
+# Android 原生构建目录体积大且可由 patch-native.ps1 重建；iOS/common 需要提交
+game/native/engine/android/
+
+# 数据管线中间产物与本地依赖
+tools/node_modules/
+tools/raw/
+tools/no-word-chars.txt
+
+# 原图（入包版已在 game/assets），仓库瘦身可选提交
+art/
+
+# 杂项
+*.log
+Thumbs.db

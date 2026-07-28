@@ -1,0 +1,73 @@
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['game/**', '.github/workflows/ios-build.yml']
+
+jobs:
+  build-ios:
+    runs-on: macos-14
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache Cocos Creator
+        id: cc-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/CocosCreator
+          key: cocos-creator-3.8.8-mac
+
+      - name: Download Cocos Creator 3.8.8
+        if: steps.cc-cache.outputs.cache-hit != 'true'
+        run: |
+          curl -L --retry 3 -o /tmp/cc.zip "https://download.cocos.com/CocosCreator/v3.8.8/CocosCreator-v3.8.8-mac-121518.zip"
+          mkdir -p ~/CocosCreator
+          ditto -x -k /tmp/cc.zip ~/CocosCreator
+
+      - name: Locate Creator binary
+        run: |
+          CC_BIN=$(find ~/CocosCreator -maxdepth 3 -name "CocosCreator" -path "*/MacOS/*" | head -1)
+          echo "CC_BIN=$CC_BIN" >> "$GITHUB_ENV"
+          xattr -dr com.apple.quarantine ~/CocosCreator || true
+
+      - name: Cocos build iOS project
+        run: |
+          "$CC_BIN" --project "$GITHUB_WORKSPACE/game" --build "configPath=$GITHUB_WORKSPACE/game/buildConfig_ios.json" || CODE=$?
+          # 34/36 为带警告完成；只要工程生成即继续
+          test -d "$GITHUB_WORKSPACE/game/build/ios/proj" || { echo "iOS proj not generated"; exit 1; }
+          ls game/build/ios/proj
+
+      - name: Ensure speech bridge & plist
+        run: |
+          cp game/native-src/SpeechBridgeIOS.mm game/native/engine/ios/SpeechBridgeIOS.mm
+          grep -q NSMicrophoneUsageDescription game/native/engine/ios/Info.plist
+
+      - name: Xcode build (unsigned)
+        run: |
+          cd game/build/ios/proj
+          XCPROJ=$(ls -d *.xcodeproj | head -1)
+          SCHEME=$(xcodebuild -project "$XCPROJ" -list | awk '/Schemes:/{f=1;next} f&&NF{print $1; exit}')
+          echo "proj=$XCPROJ scheme=$SCHEME"
+          xcodebuild -project "$XCPROJ" -scheme "$SCHEME" -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
+            CONFIGURATION_BUILD_DIR="$PWD/out" build
+
+      - name: Package IPA
+        run: |
+          cd game/build/ios/proj
+          APP=$(ls -d out/*.app | head -1)
+          mkdir -p Payload
+          cp -r "$APP" Payload/
+          zip -qry hanzi-planet-unsigned.ipa Payload
+          ls -la hanzi-planet-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hanzi-planet-unsigned-ipa
+          path: game/build/ios/proj/hanzi-planet-unsigned.ipa
+          retention-days: 14
