@@ -7,7 +7,6 @@
   "name": "hanzi-planet",
   "packages": {
     "ios": {
-      "bundleId": "com.hanzi.planet",
       "orientation": {
         "landscapeLeft": false,
         "landscapeRight": false,
@@ -16,7 +15,8 @@
       },
       "targetVersion": "12.0",
       "developerTeam": "",
-      "skipUpdateXcodeProject": false
+      "skipUpdateXcodeProject": false,
+      "packageName": "com.hanzi.planet"
     },
     "native": {
       "encrypted": false,
