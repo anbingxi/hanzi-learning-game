@@ -53,7 +53,8 @@
 - 语音走 iOS 系统（AVSpeechSynthesizer + SFSpeechRecognizer，中文自带，不内嵌 sherpa）：native-src/SpeechBridgeIOS.mm 已接入 CMakeLists（含 Speech/AVFoundation framework 链接）、Info.plist 已加麦克风/语音识别权限、Speech.ts 有 iOS 分支（JsbBridge 回传）、设置页 iOS 上内嵌灰/系统默认
 - 编译签名装机必须 Mac + Xcode：步骤在 game/IOS-BUILD.md（路线A Mac；路线B 无 Mac 用 GitHub Actions + Sideloadly）
 - Mac 版 Creator 直链已验真：CocosCreator-v3.8.8-mac-121518.zip（206 可下）
-- 未验证项：SpeechBridgeIOS.mm 未经 Xcode 编译（Windows 无法编 ObjC），可能有小编译错，Mac 首编如报错按提示改即可
+- ✅ 云构建打通（2026-07-28）：仓库 github.com/anbingxi/hanzi-learning-game，Actions「iOS unsigned IPA」全绿，产物 hanzi-planet-unsigned-ipa 12.1MB。SpeechBridgeIOS.mm 云端编译通过。修了三处：Creator 二进制 find 深度、iOS 配置键 packageName、去掉 CONFIGURATION_BUILD_DIR 覆盖（引擎静态库链接路径写死 archives/Release）
+- 安装：Actions 下载 ipa → 爱思助手/Sideloadly + Apple ID 侧载（7 天续签）
 
 ## 待人工确认
 
