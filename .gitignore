@@ -20,3 +20,6 @@ art/
 # 杂项
 *.log
 Thumbs.db
+
+# 第三方工具状态
+tools/.omx/
