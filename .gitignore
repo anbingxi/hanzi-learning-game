@@ -23,3 +23,6 @@ Thumbs.db
 
 # 第三方工具状态
 tools/.omx/
+
+# 本地产物汇集目录
+output/

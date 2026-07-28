@@ -37,7 +37,10 @@ Set-Location "$root\game\build\$out\proj"
 if ($LASTEXITCODE -ne 0) { throw "gradle 失败" }
 
 $apk = Get-ChildItem "$root\game\build\$out\proj\build" -Recurse -Filter *.apk | Where-Object { $_.Name -match 'debug' } | Select-Object -First 1
-Write-Host "APK: $($apk.FullName)  $([math]::Round($apk.Length/1MB,1))MB" -ForegroundColor Green
+New-Item -ItemType Directory -Force "$root\output" | Out-Null
+$dst = "$root\output\hanzi-planet-$Flavor.apk"
+Copy-Item $apk.FullName $dst -Force
+Write-Host "APK: $dst  $([math]::Round($apk.Length/1MB,1))MB" -ForegroundColor Green
 
 if ($Install -and $Flavor -eq 'emulator') {
     & "D:\leidian\LDPlayer9\adb.exe" -s emulator-5554 install -r $apk.FullName 2>&1 | Select-Object -Last 1
