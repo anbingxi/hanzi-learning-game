@@ -56,12 +56,14 @@ jobs:
           xcodebuild -project "$XCPROJ" -scheme "$SCHEME" -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" \
-            CONFIGURATION_BUILD_DIR="$PWD/out" build
+            build
 
       - name: Package IPA
         run: |
           cd game/build/ios/proj
-          APP=$(ls -d out/*.app | head -1)
+          APP=$(find "$PWD" ~/Library/Developer/Xcode/DerivedData -type d -name "*.app" -not -name "*dSYM*" 2>/dev/null | grep -i release | head -1)
+          [ -n "$APP" ] || APP=$(find "$PWD" ~/Library/Developer/Xcode/DerivedData -type d -name "*.app" -not -name "*dSYM*" 2>/dev/null | head -1)
+          echo "APP=$APP"; test -n "$APP"
           mkdir -p Payload
           cp -r "$APP" Payload/
           zip -qry hanzi-planet-unsigned.ipa Payload
